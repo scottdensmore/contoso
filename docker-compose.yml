@@ -67,8 +67,10 @@ services:
       POSTGRES_DB: contoso-db
     ports:
       - "55432:5432"
+    # Postgres 18+ uses version-specific PGDATA (/var/lib/postgresql/<major>/docker)
+    # under VOLUME /var/lib/postgresql; mounting /var/lib/postgresql/data aborts startup.
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
   chat:
     build:
       context: .
