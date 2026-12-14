@@ -1,12 +1,12 @@
 asyncpg==0.32.0
 chromadb==1.5.9
-fastapi==0.165.1
+fastapi==0.167.0
 google-auth==2.63.5
 google-cloud-aiplatform==2.12.0
 google-cloud-discoveryengine==0.20.9
-httpx2==2.18.0
+httpx2==2.18.1
 jsonlines==4.0.0
-litellm==1.112.1
+litellm==1.113.2
 mypy==2.4.1
 opentelemetry-api==1.46.1
 opentelemetry-instrumentation-fastapi==0.67b1
@@ -18,7 +18,7 @@ pytest-cov==7.1.0
 pytest==9.2.0
 python-dotenv==1.2.4
 requests==2.34.2
-ruff==0.17.6
+ruff==0.17.7
 starlette==1.10.0
 tabulate==0.10.0
-uvicorn==0.55.0
+uvicorn==0.56.0
