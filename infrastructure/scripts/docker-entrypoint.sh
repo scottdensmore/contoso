@@ -12,10 +12,10 @@ if [ -d "$MIGRATE_BIN" ]; then
 fi
 
 echo "Running database migrations..."
-prisma migrate deploy --schema "$PRISMA_SCHEMA"
+prisma7 migrate deploy --schema "$PRISMA_SCHEMA"
 
 echo "Seeding database..."
-prisma db seed --schema "$PRISMA_SCHEMA"
+prisma7 db seed --schema "$PRISMA_SCHEMA"
 
 echo "Starting application..."
 exec node server.js

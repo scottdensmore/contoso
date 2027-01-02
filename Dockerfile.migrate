@@ -15,7 +15,7 @@ WORKDIR /app/apps/web
 RUN npm ci
 
 # Generate Prisma Client
-RUN npx prisma generate --schema prisma/schema.prisma
+RUN ./node_modules/.bin/prisma7 generate --schema prisma/schema.prisma
 
 # The migration command will be run as the container command
-CMD ["npx", "prisma", "migrate", "deploy", "--schema=/app/apps/web/prisma/schema.prisma"]
+CMD ["./node_modules/.bin/prisma7", "migrate", "deploy", "--schema=/app/apps/web/prisma/schema.prisma"]
