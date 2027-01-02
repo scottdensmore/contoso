@@ -56,18 +56,18 @@ build: ## Build web app
 	$(NPM) run build
 
 migrate-deploy: ## Apply pending migrations without authoring one
-	npx prisma migrate deploy --schema prisma/schema.prisma
+	./node_modules/.bin/prisma7 migrate deploy --schema prisma/schema.prisma
 
 migrate: ## Author a new migration from a schema change (set NAME=<migration-name>)
 	@test -n "$(NAME)" || { \
 		echo "migrate: set NAME=<migration-name>, e.g. make migrate NAME=add-order-status"; \
-		echo "Without it, prisma migrate dev prompts for a name and cannot run unattended."; \
+		echo "Without it, prisma7 migrate dev prompts for a name and cannot run unattended."; \
 		exit 2; \
 	}
-	npx prisma migrate dev --schema prisma/schema.prisma --name $(NAME)
+	./node_modules/.bin/prisma7 migrate dev --schema prisma/schema.prisma --name $(NAME)
 
 prisma-generate: ## Generate Prisma client
-	npx prisma generate --generator client --schema prisma/schema.prisma
+	./node_modules/.bin/prisma7 generate --generator client --schema prisma/schema.prisma
 
 quick-ci: ## Fast local checks (no build)
 	$(MAKE) lint

@@ -125,9 +125,9 @@ docker-init-fresh: ## Initialize fresh Docker DB data (migrate+seed) and restart
 		url="postgresql://postgres:postgres@localhost:$${published##*:}/contoso-db"; \
 	fi; \
 	echo "Applying migrations to $$url..."; \
-	( cd "$(WEB_DIR)" && DATABASE_URL="$$url" npx prisma migrate deploy --schema prisma/schema.prisma ); \
+	( cd "$(WEB_DIR)" && DATABASE_URL="$$url" ./node_modules/.bin/prisma7 migrate deploy --schema prisma/schema.prisma ); \
 	echo "Seeding data into $$url..."; \
-	( cd "$(WEB_DIR)" && DATABASE_URL="$$url" npx prisma db seed --schema prisma/schema.prisma ); \
+	( cd "$(WEB_DIR)" && DATABASE_URL="$$url" ./node_modules/.bin/prisma7 db seed --schema prisma/schema.prisma ); \
 	$(DOCKER_COMPOSE) up -d chat web; \
 	$(DOCKER_COMPOSE) restart chat; \
 	echo "docker-init-fresh complete."

@@ -231,14 +231,14 @@ class MigrateCommandTests(unittest.TestCase):
         seen = 0
         for doc in tracked_docs():
             for line in doc.read_text(encoding="utf-8").splitlines():
-                if "npx prisma migrate dev" not in line:
+                if "npx --workspaces=false prisma7 migrate dev" not in line:
                     continue
                 seen += 1
                 if "--name" not in line:
                     offenders.append(f"{doc.relative_to(REPO_ROOT)}: {line.strip()}")
         # Vacuity: if no document mentions the command, the loop above proves
         # nothing and this test would pass on a docs tree that lost it.
-        self.assertGreater(seen, 0, "no tracked document shows `prisma migrate dev`")
+        self.assertGreater(seen, 0, "no tracked document shows `prisma7 migrate dev`")
         self.assertEqual(
             offenders,
             [],

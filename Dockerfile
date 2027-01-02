@@ -40,7 +40,7 @@ COPY apps/web/eslint.config.mjs ./
 COPY apps/web/prisma ./prisma
 COPY apps/web/prisma.config.ts ./prisma.config.ts
 
-RUN npx prisma generate --generator client --schema prisma/schema.prisma
+RUN ./node_modules/.bin/prisma7 generate --generator client --schema prisma/schema.prisma
 
 # Build the Next.js application without hitting DB-backed routes at image build time.
 RUN NEXT_BUILD_SKIP_DB=1 npm run build
@@ -65,7 +65,7 @@ RUN mkdir -p /opt/migrate \
     && cd /opt/migrate \
     && npm init -y > /dev/null \
     && npm install --no-audit --no-fund \
-        "prisma@$(node -p "require('/tmp/web-package.json').devDependencies.prisma")" \
+        "@prisma/prisma7@$(node -p "require('/tmp/web-package.json').devDependencies['@prisma/prisma7']")" \
         "tsx@$(node -p "require('/tmp/web-package.json').devDependencies.tsx")" \
         "@prisma/adapter-pg@$(node -p "require('/tmp/web-package.json').dependencies['@prisma/adapter-pg']")" \
         "pg@$(node -p "require('/tmp/web-package.json').dependencies.pg")" \
@@ -87,14 +87,14 @@ COPY --from=builder /app/apps/web/node_modules/.prisma ./node_modules/.prisma
 COPY apps/web/prisma ./prisma
 COPY apps/web/prisma.config.ts ./prisma.config.ts
 
-# prisma.config.ts does `import { defineConfig } from 'prisma/config'`, resolved
-# from this directory, and `prisma db seed` runs `npx tsx ./prisma/seed.ts`,
+# prisma.config.ts does `import { defineConfig } from '@prisma/prisma7/config'`, resolved
+# from this directory, and `prisma7 db seed` runs `npx tsx ./prisma/seed.ts`,
 # which resolves from the local .bin first. seed.ts imports the driver adapter
 # and bcryptjs, both of which the build bundles into the server chunks rather
 # than emitting as traced packages. Link them into the standalone tree; Node
 # follows the symlinks to /opt/migrate, where their own deps resolve.
 RUN mkdir -p node_modules/.bin node_modules/@prisma \
-    && ln -sf /opt/migrate/node_modules/prisma node_modules/prisma \
+    && ln -sf /opt/migrate/node_modules/@prisma/prisma7 node_modules/@prisma/prisma7 \
     && ln -sf /opt/migrate/node_modules/.bin/tsx node_modules/.bin/tsx \
     && ln -sf /opt/migrate/node_modules/@prisma/adapter-pg node_modules/@prisma/adapter-pg \
     && ln -sf /opt/migrate/node_modules/bcryptjs node_modules/bcryptjs

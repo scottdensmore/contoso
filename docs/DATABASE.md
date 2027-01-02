@@ -12,13 +12,13 @@ The database is a **Cloud SQL (PostgreSQL)** instance configured with **private 
 
 ### Production Migrations
 Migrations run **automatically on application startup** via the Docker entrypoint script.
-- **Command:** `prisma migrate deploy`
+- **Command:** `prisma7 migrate deploy`
 - **Logic:** Executed in `infrastructure/scripts/docker-entrypoint.sh`.
 
 ### Seeding
 Initial data is sourced from `apps/web/public/*.json` files and managed by `apps/web/prisma/seed.ts`.
-- **Manual Seed:** `cd apps/web && npx prisma db seed --schema prisma/schema.prisma`
-- **Development:** Seeding occurs automatically after `npm install` or during `prisma migrate dev`.
+- **Manual Seed:** `cd apps/web && npx --workspaces=false prisma7 db seed --schema prisma/schema.prisma`
+- **Development:** Seeding occurs automatically after `npm install` or during `prisma7 migrate dev`.
 
 ## Local Development Access
 
@@ -34,7 +34,7 @@ Access the private database locally using the **Cloud SQL Proxy**.
 With the proxy running, set your `DATABASE_URL` and execute:
 ```bash
 export DATABASE_URL="postgresql://prismauser:<password>@localhost:5432/contoso-db"
-cd apps/web && npx prisma migrate dev --name <migration-name> --schema prisma/schema.prisma
+cd apps/web && npx --workspaces=false prisma7 migrate dev --name <migration-name> --schema prisma/schema.prisma
 ```
 
 ### 3. Database Tools (psql, pgAdmin)
