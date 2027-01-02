@@ -18,7 +18,8 @@
     // Removes the downlevel-iteration diagnostics without asking for
     // `--downlevelIteration`, which would only suppress them.
     "target": "es2022",
-    "lib": ["dom", "dom.iterable", "es2022"]
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "types": ["node"]
   },
   // `.ts` is what `playwright.config.ts` pins `testMatch` to, so that is the
   // set of journeys. `.tsx` is here for anything else in the directory -- a
